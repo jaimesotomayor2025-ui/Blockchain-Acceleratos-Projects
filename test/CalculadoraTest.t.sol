@@ -15,13 +15,13 @@ contract CalculadoraTest is Test{
     address public admin = vm.addr(1); //comando para crear una direccion de prueba
     address public randomUser = vm.addr(2); //crear una direccion de prueba para un usuario aleatorio
 
-    function setUp () public{
+    function setUp() public{
 
         calculadora = new Calculadora (firstResultado, admin);
     }
 
     //Unit Test
-    function testCheckFirstResultado () public view {
+    function testCheckFirstResultado() public view {
         uint256 firstResultado_ = calculadora.resultado();
         assert(firstResultado_ == firstResultado);
 
@@ -35,28 +35,28 @@ contract CalculadoraTest is Test{
 
     }
 
-    function testSubtraction () public {
+    function testSubtraction() public {
         uint256 firstNumber_ = 5;
         uint256 secondNumber_ = 5;
         uint256 resultado_ = calculadora.Subtraction(firstNumber_, secondNumber_);
         assert(resultado_ == firstNumber_ - secondNumber_);
     }
 
-    function testMultiplication () public {
+    function testMultiplication() public {
         uint256 firstNumber_ = 5;
         uint256 secondNumber_ = 5;
         uint256 resultado_ = calculadora.Multiplication(firstNumber_, secondNumber_);
         assert(resultado_ == firstNumber_ * secondNumber_);
     }
 
-    function testCanNotMultiply2LargeNumbers () public { //Prueba para esperar un error con vm.expectRevert() en caso de que el resultado de la multiplicacion sea mayor al uint256
+    function testCanNotMultiply2LargeNumbers() public { //Prueba para esperar un error con vm.expectRevert() en caso de que el resultado de la multiplicacion sea mayor al uint256
         uint256 firstNumber_ = 5;
         uint256 secondNumber_ = 115792089237316195423570985008687907853269984665640564039457584007913129639934; //uint256 = 0 a 2^256 - 1
         vm.expectRevert(); 
         calculadora.Multiplication(firstNumber_, secondNumber_); //aquí no lleva uint256 resultado_ porque la variable no se usa en el test, solo se espera que la función genere un error 
     }
 
-    function testIfNotAdminCanNotDivide () public {
+    function testIfNotAdminCanNotDivide() public {
         vm.startPrank(randomUser); //aprueba uso de carteras que no tenemos sus private keys. A partir de aquí usa random user
         uint256 firstNumber_ = 5;
         uint256 secondNumber_ = 2;
@@ -66,7 +66,7 @@ contract CalculadoraTest is Test{
 
     }
 
-    function testAdminCanCallDivisionCorrectly () public { 
+    function testAdminCanCallDivisionCorrectly() public { 
         vm.startPrank(admin); //ahora vamos a impersonar al admin para probar que si puede llamar a la función de división correctamente
         uint256 firstNumber_ = 5;
         uint256 secondNumber_ = 2;
@@ -74,7 +74,7 @@ contract CalculadoraTest is Test{
         vm.stopPrank(); 
     }
 
-    function testDefaultCanNotCallDivisionCorrectly () public { //usaremos wallet por defecto de foundry que no es admin para revertir la transacción
+    function testDefaultCanNotCallDivisionCorrectly() public { //usaremos wallet por defecto de foundry que no es admin para revertir la transacción
         uint256 firstNumber_ = 5;
         uint256 secondNumber_ = 2;
         console.log(msg.sender); //imprime la wallet por defecto de foundry
@@ -83,7 +83,7 @@ contract CalculadoraTest is Test{
         vm.stopPrank(); 
     }
 
-    function testDefaultExecutesCorrectly () public {
+    function testDefaultExecutesCorrectly() public {
         vm.startPrank(admin);
         uint256 firstNumber_ = 5;
         uint256 secondNumber_ = 2;
@@ -92,7 +92,7 @@ contract CalculadoraTest is Test{
         vm.stopPrank();
     }
 
-    function testCanNotDivideByZero () public {
+    function testCanNotDivideByZero() public {
         vm.startPrank(admin);
         uint256 firstNumber_ = 5;
         uint256 secondNumber_ = 0;
@@ -107,7 +107,7 @@ contract CalculadoraTest is Test{
 
     //Fuzzing Test
 
-    function testFuzzingDivision (uint256 firstNumber_, uint256 secondNumber_) public {
+    function testFuzzingDivision(uint256 firstNumber_, uint256 secondNumber_) public {
         vm.startPrank(admin);
         calculadora.Division(firstNumber_, secondNumber_);
         vm.stopPrank();
