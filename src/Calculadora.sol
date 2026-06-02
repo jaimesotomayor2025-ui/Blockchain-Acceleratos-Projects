@@ -52,6 +52,7 @@ contract Calculadora {
     }
     //Division
     function Division (uint256 firstNumber_, uint256 secondNumber_) external onlyAdmin returns (uint256 resultado_) {
+        if (secondNumber_ == 0) return 0; //esto evitaría el error de dividir entre 0
         resultado_ = firstNumber_ / secondNumber_;
         resultado = resultado_;
 
